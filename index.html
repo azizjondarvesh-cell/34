@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMART TOWER 20 | Control Center</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">ST</div>
+        <div>
+          <h1>SMART TOWER <span>20</span></h1>
+          <p>BUILDING MANAGEMENT SYSTEM</p>
+        </div>
+      </div>
+
+      <div class="system-status">
+        <span class="live-dot"></span>
+        SYSTEM ONLINE
+      </div>
+
+      <div class="top-right">
+        <span id="clock">00:00:00</span>
+        <div class="admin-avatar">AD</div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="simulation-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>3D Building Simulator</h2>
+            <p>Интерактивная модель здания</p>
+          </div>
+          <div class="view-buttons">
+            <button class="active" id="outsideBtn">Exterior</button>
+            <button id="insideBtn">Interior</button>
+            <button id="cutBtn">Cutaway</button>
+          </div>
+        </div>
+
+        <div id="scene-container">
+          <div class="scene-label">
+            <span class="live-dot"></span>
+            LIVE 3D SIMULATION
+          </div>
+          <div class="scene-help">Мушро бо муш ҳаракат деҳ · Scroll барои наздиккунӣ</div>
+          <div id="loading">Боркунии симулятори 3D...</div>
+        </div>
+
+        <div class="simulation-controls">
+          <button id="resetCamera">⟳ Reset Camera</button>
+          <button id="rotateBtn">⟳ Auto Rotate</button>
+          <div class="floor-control">
+            <label for="floorSelect">Ошёна:</label>
+            <select id="floorSelect">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+              <option value="13">13</option>
+              <option value="14">14</option>
+              <option value="15">15</option>
+              <option value="16">16</option>
+              <option value="17">17</option>
+              <option value="18">18</option>
+              <option value="19">19</option>
+              <option value="20">20</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right-column">
+        <section class="panel stats-panel">
+          <div class="section-title">
+            <h2>Building Overview</h2>
+            <span class="tag">LIVE</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span>Ошёнаҳо</span>
+              <strong>20</strong>
+            </div>
+            <div class="stat-card">
+              <span>Ҳуҷраҳо</span>
+              <strong>80</strong>
+            </div>
+            <div class="stat-card">
+              <span>Лифтҳо</span>
+              <strong>2</strong>
+            </div>
+            <div class="stat-card">
+              <span>Сокинон</span>
+              <strong id="peopleCount">12</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel elevator-panel">
+          <div class="section-title">
+            <h2>Elevator Control</h2>
+            <span class="tag green">ACTIVE</span>
+          </div>
+
+          <div class="elevator-row">
+            <div class="lift-icon">⇅</div>
+            <div class="lift-info">
+              <strong>Elevator 01</strong>
+              <span id="liftOneText">Ошёнаи 1 · Ҳаракат мекунад</span>
+            </div>
+            <div class="lift-floor" id="liftOneFloor">01</div>
+          </div>
+
+          <div class="elevator-row">
+            <div class="lift-icon">⇅</div>
+            <div class="lift-info">
+              <strong>Elevator 02</strong>
+              <span id="liftTwoText">Ошёнаи 10 · Ҳаракат мекунад</span>
+            </div>
+            <div class="lift-floor" id="liftTwoFloor">10</div>
+          </div>
+        </section>
+
+        <section class="panel crm-panel">
+          <div class="section-title">
+            <h2>CRM · Residents</h2>
+            <button class="small-btn" id="addResident">+ Add</button>
+          </div>
+          <div class="resident-list" id="residentList">
+            <div class="resident">
+              <div class="resident-avatar">AK</div>
+              <div><strong>Алишер Каримов</strong><span>Ошёна 5 · Ҳуҷра 502</span></div>
+              <i class="online"></i>
+            </div>
+            <div class="resident">
+              <div class="resident-avatar gold">SM</div>
+              <div><strong>Ситора Мирзоева</strong><span>Ошёна 8 · Ҳуҷра 801</span></div>
+              <i class="online"></i>
+            </div>
+            <div class="resident">
+              <div class="resident-avatar purple">RF</div>
+              <div><strong>Рустам Файзов</strong><span>Ошёна 12 · Ҳуҷра 1203</span></div>
+              <i class="offline"></i>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel chat-panel">
+          <div class="section-title">
+            <h2>AI Assistant</h2>
+            <span class="tag">SMART AI</span>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+              Салом! Ман ёрдамчии SMART TOWER ҳастам. Чӣ кӯмак кунам?
+            </div>
+          </div>
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" type="text" placeholder="Паёми худро навис..." autocomplete="off">
+            <button type="submit">➤</button>
+          </form>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      <span>SMART TOWER 20 © 2026</span>
+      <span>3D SIMULATION · CONTROL CENTER</span>
+    </footer>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
